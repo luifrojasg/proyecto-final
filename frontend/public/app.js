@@ -236,6 +236,13 @@ function agregarMensaje(texto, clase) {
   return burbuja;
 }
 
+// Convierte el markdown básico que devuelve Gemini (**negrita** y viñetas) en HTML seguro
+function formatoSencillo(texto) {
+  return escapar(texto)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/^\s*[*-]\s+/gm, "• ");
+}
+
 async function preguntar(pregunta) {
   pregunta = pregunta.trim();
   if (!pregunta) return;
@@ -253,7 +260,7 @@ async function preguntar(pregunta) {
     const datos = await respuesta.json().catch(() => ({}));
     if (!respuesta.ok) throw new Error(datos.detail || `Error ${respuesta.status}`);
     pensando.className = "mensaje bot";
-    pensando.textContent = datos.respuesta;
+    pensando.innerHTML = formatoSencillo(datos.respuesta);
     recargar(); // por si el agente leyó datos nuevos
   } catch (error) {
     pensando.className = "mensaje bot error";
