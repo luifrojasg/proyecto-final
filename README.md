@@ -133,7 +133,7 @@ Railway reinicia el backend solo para tomar las variables.
 
 ```powershell
 railway add --service agente
-railway variable set 'BACKEND_URL=https://${{backend.RAILWAY_PUBLIC_DOMAIN}}' 'GEMINI_API_KEY=pega-tu-clave-de-gemini' 'GEMINI_MODEL=gemini-flash-latest' 'PORT=8000' --service agente --skip-deploys
+railway variable set 'BACKEND_URL=https://${{backend.RAILWAY_PUBLIC_DOMAIN}}' 'GEMINI_API_KEY=pega-tu-clave-de-gemini' 'GEMINI_MODEL=gemini-3.5-flash' 'PORT=8000' --service agente --skip-deploys
 railway up agente --path-as-root --service agente
 ```
 
@@ -204,7 +204,7 @@ cabecera `x-api-key: <tu clave del Worker>` y cuerpo JSON:
 | Ver qué está pasando en Railway | `railway logs --service backend` o `railway logs --service agente` |
 | No llega el correo | `CORREO_ADMIN` debe ser **el mismo correo de tu cuenta de Resend**. Revisa spam y `railway logs --service backend` |
 | El agente responde error 429 | Se acabó la cuota gratis de Gemini por minuto. Espera un minuto o cambia el modelo (fila siguiente) |
-| El agente dice que el modelo no existe | `railway variable set 'GEMINI_MODEL=gemini-flash-lite-latest' --service agente` |
+| El agente dice que el modelo no existe | `railway variable set 'GEMINI_MODEL=gemini-3.1-flash-lite' --service agente` |
 | La página dice "Sin conexión con el backend" | Revisa `config.js` (https y sin `/` al final) y vuelve a hacer `npx wrangler deploy` en `frontend/` |
 | Cambié código y quiero volver a desplegar | Repite el `railway up ...` del servicio o el `npx wrangler deploy` de la carpeta |
 

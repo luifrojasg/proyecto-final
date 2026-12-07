@@ -26,7 +26,7 @@ from crewai.tools import tool  # noqa: E402
 
 import herramientas  # noqa: E402
 
-MODELO_POR_DEFECTO = "gemini-flash-latest"
+MODELO_POR_DEFECTO = "gemini-3.5-flash"
 
 
 # ---------------------------------------------------------------- herramientas
