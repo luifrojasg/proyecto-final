@@ -1,0 +1,6 @@
+# Publica la carpeta public/ como sitio estático en Cloudflare Workers
+name = "tienda-frontend"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "./public"

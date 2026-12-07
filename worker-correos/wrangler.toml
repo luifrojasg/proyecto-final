@@ -1,0 +1,11 @@
+name = "tienda-correos"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# Remitente. Con la cuenta gratis de Resend y sin dominio propio debe ser onboarding@resend.dev
+FROM_EMAIL = "Tienda <onboarding@resend.dev>"
+
+# Los secretos NO van aquí. Se configuran con:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put API_TOKEN

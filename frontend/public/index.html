@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Tech</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo">🛒</span>
+      <div>
+        <h1>Tienda Tech</h1>
+        <p>Inventario, pedidos y asistente con IA</p>
+      </div>
+    </div>
+    <span id="estado" class="estado">Conectando…</span>
+  </header>
+
+  <main>
+    <!-- Resumen (HU-05) -->
+    <section class="resumen" aria-label="Resumen">
+      <article class="tarjeta-dato"><span>Productos</span><strong id="r-productos">–</strong></article>
+      <article class="tarjeta-dato"><span>Unidades en stock</span><strong id="r-unidades">–</strong></article>
+      <article class="tarjeta-dato"><span>Pedidos</span><strong id="r-pedidos">–</strong></article>
+      <article class="tarjeta-dato"><span>Total vendido</span><strong id="r-ventas">–</strong></article>
+    </section>
+    <p id="alerta-stock" class="alerta oculto"></p>
+
+    <div class="rejilla">
+      <!-- Productos (HU-01, HU-02) -->
+      <section class="panel panel-ancho">
+        <div class="panel-titulo">
+          <h2>Productos</h2>
+          <input id="buscar" type="search" placeholder="Buscar por nombre…" aria-label="Buscar producto">
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr><th>Producto</th><th>Precio</th><th>Stock</th><th></th></tr>
+            </thead>
+            <tbody id="tabla-productos">
+              <tr><td colspan="4" class="vacio">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form id="form-producto" class="formulario" novalidate>
+          <h3 id="titulo-form-producto">Nuevo producto</h3>
+          <input type="hidden" id="producto-id">
+          <div class="campos">
+            <label>Nombre<input id="producto-nombre" required maxlength="120"></label>
+            <label>Precio (COP)<input id="producto-precio" type="number" min="0" step="100" required></label>
+            <label>Stock<input id="producto-stock" type="number" min="0" step="1" required></label>
+          </div>
+          <label>Descripción<input id="producto-descripcion" maxlength="500"></label>
+          <div class="acciones">
+            <button type="submit" class="boton">Guardar producto</button>
+            <button type="button" id="cancelar-edicion" class="boton secundario oculto">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pedido (HU-03) -->
+      <section class="panel">
+        <h2>Hacer un pedido</h2>
+        <form id="form-pedido" class="formulario" novalidate>
+          <label>Producto<select id="pedido-producto" required></select></label>
+          <label>Cantidad<input id="pedido-cantidad" type="number" min="1" value="1" required></label>
+          <label>Tu nombre<input id="pedido-nombre" required maxlength="120"></label>
+          <label>Tu correo<input id="pedido-correo" type="email" required maxlength="160"></label>
+          <p id="pedido-total" class="total">Total: –</p>
+          <button type="submit" class="boton">Confirmar pedido</button>
+        </form>
+      </section>
+
+      <!-- Pedidos (HU-05) -->
+      <section class="panel">
+        <h2>Últimos pedidos</h2>
+        <ul id="lista-pedidos" class="lista-pedidos">
+          <li class="vacio">Cargando…</li>
+        </ul>
+      </section>
+
+      <!-- Asistente IA (HU-06) -->
+      <section class="panel panel-ancho">
+        <h2>Asistente con IA</h2>
+        <p class="ayuda">Pregúntale sobre el inventario o las ventas. Consulta los datos reales del backend.</p>
+        <div class="sugerencias">
+          <button type="button" class="chip">¿Qué productos hay?</button>
+          <button type="button" class="chip">¿Cuántos teclados quedan?</button>
+          <button type="button" class="chip">¿Qué productos tienen poco stock?</button>
+          <button type="button" class="chip">¿Cómo van las ventas?</button>
+        </div>
+        <div id="chat" class="chat" aria-live="polite">
+          <div class="mensaje bot">¡Hola! Soy el asistente de la tienda. ¿En qué te ayudo?</div>
+        </div>
+        <form id="form-chat" class="chat-entrada">
+          <input id="chat-pregunta" placeholder="Escribe tu pregunta…" maxlength="500" autocomplete="off" aria-label="Pregunta">
+          <button type="submit" class="boton">Enviar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso" class="aviso oculto" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

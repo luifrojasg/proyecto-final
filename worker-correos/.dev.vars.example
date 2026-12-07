@@ -1,0 +1,3 @@
+# Copia este archivo como .dev.vars para probar en local con `npx wrangler dev`
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+API_TOKEN=una-clave-larga-inventada
