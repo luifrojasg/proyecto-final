@@ -67,7 +67,8 @@ desde la carpeta del proyecto. **Copia los comandos tal cual**, incluidas las co
 - Git: https://git-scm.com
 
 ```powershell
-npm install -g @railway/cli
+npm install -g --allow-scripts=@railway/cli @railway/cli
+railway --version
 git clone https://github.com/luifrojasg/proyecto-final.git
 cd proyecto-final
 ```
@@ -196,6 +197,7 @@ cabecera `x-api-key: <tu clave del Worker>` y cuerpo JSON:
 
 | Problema | Solución |
 |---|---|
+| npm avisa `install scripts not yet covered by allowScripts` | Repite la instalación con `--allow-scripts=<paquete>`, por ejemplo `npm install -g --allow-scripts=@railway/cli @railway/cli` |
 | `railway` o `npx` no se reconoce | Cierra y abre VS Code después de instalar Node.js |
 | PowerShell dice "la ejecución de scripts está deshabilitada" | Ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y responde `S` |
 | El backend se cae con `Communications link failure` | Revisa que el servicio de base de datos se llame `MySQL` en Railway (`railway status`) y repite el `railway variable set` del Paso 1 |
