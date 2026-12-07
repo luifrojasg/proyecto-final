@@ -1,19 +1,13 @@
 // Frontend de la Tienda. JavaScript puro, sin frameworks.
+// Usa las funciones de utilidades.js (escapar, esStockBajo, totalPedido, formatoSencillo).
 const API = (window.CONFIG?.API_URL || "").replace(/\/+$/, "");
 const AGENTE = (window.CONFIG?.AGENTE_URL || "").replace(/\/+$/, "");
-const LIMITE_STOCK_BAJO = 5;
 
 let productos = [];
 
 const $ = (id) => document.getElementById(id);
 const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 const fechaCorta = new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeStyle: "short" });
-
-function escapar(texto) {
-  const div = document.createElement("div");
-  div.textContent = texto ?? "";
-  return div.innerHTML;
-}
 
 function avisar(texto, esError = false) {
   const aviso = $("aviso");
@@ -71,7 +65,7 @@ function pintarProductos(lista, texto) {
   }
   cuerpo.innerHTML = lista
     .map((p) => {
-      const bajo = p.stock < LIMITE_STOCK_BAJO;
+      const bajo = esStockBajo(p.stock);
       return `<tr>
         <td><b>${escapar(p.nombre)}</b>${p.descripcion ? `<small>${escapar(p.descripcion)}</small>` : ""}</td>
         <td>${pesos.format(p.precio)}</td>
@@ -157,7 +151,7 @@ async function eliminarProducto(id) {
 function actualizarTotalPedido() {
   const p = productos.find((x) => String(x.id) === $("pedido-producto").value);
   const cantidad = Number($("pedido-cantidad").value) || 0;
-  $("pedido-total").textContent = p ? `Total: ${pesos.format(p.precio * cantidad)}` : "Total: –";
+  $("pedido-total").textContent = p ? `Total: ${pesos.format(totalPedido(p.precio, cantidad))}` : "Total: –";
 }
 
 async function hacerPedido(evento) {
@@ -234,13 +228,6 @@ function agregarMensaje(texto, clase) {
   chat.appendChild(burbuja);
   chat.scrollTop = chat.scrollHeight;
   return burbuja;
-}
-
-// Convierte el markdown básico que devuelve Gemini (**negrita** y viñetas) en HTML seguro
-function formatoSencillo(texto) {
-  return escapar(texto)
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/^\s*[*-]\s+/gm, "• ");
 }
 
 async function preguntar(pregunta) {

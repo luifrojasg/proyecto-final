@@ -1,7 +1,11 @@
-# 🛒 Tienda Tech — Proyecto final del trimestre
+# 🛍️ Tienda Tech — Proyecto final del trimestre
 
 Tienda en línea con inventario, pedidos, **notificaciones por correo** y un **asistente con IA**.
-Desarrollada con **SDD (Spec-Driven Development)**: las especificaciones están en [`specs/`](specs/).
+Desarrollada con **SDD (Spec-Driven Development)** siguiendo la guía de clase: [`AGENTS.md`](AGENTS.md) y la carpeta [`docs/`](docs/).
+
+**Integrantes:** Luisa Fernanda Rojas González · _(nombre de la compañera)_
+
+**Página en producción:** https://tienda-frontend.luisacamila-tienda.workers.dev
 
 | Requisito del proyecto | Cómo se cumple |
 |---|---|
@@ -10,7 +14,8 @@ Desarrollada con **SDD (Spec-Driven Development)**: las especificaciones están 
 | Todo desplegado usando CLI | Railway CLI (backend, MySQL, agente) y Wrangler CLI (Worker y frontend) |
 | Serverless de Cloudflare que envía correos de notificación | `worker-correos/`: Worker + Resend; avisa cada pedido nuevo |
 | Agente de IA con mínimo 2 herramientas que lee datos del backend | `agente/`: CrewAI + Gemini con 3 herramientas HTTP |
-| Desarrollado con SDD | `specs/`: especificación → plan técnico → tareas |
+| Desarrollado con SDD | `AGENTS.md` + `docs/` (producto, stack, arquitectura) + `docs/specs/000` a `006`, cada una con spec, plan y tasks |
+| Pruebas unitarias (regla de la guía SDD) | JUnit + Mockito (backend), node:test (Worker y frontend), unittest (agente) |
 
 ## Arquitectura
 
@@ -28,12 +33,33 @@ flowchart LR
 
 ```
 proyecto-final/
-├── specs/            ← SDD: especificación, plan técnico y tareas
-├── backend/          ← API Spring Boot (productos, pedidos, resumen)
-├── worker-correos/   ← Cloudflare Worker que envía los correos
-├── agente/           ← Agente de IA (CrewAI + Gemini + FastAPI)
-└── frontend/         ← Página web
+├── AGENTS.md         ← instrucciones para agentes de IA (CLAUDE.md apunta aquí)
+├── docs/
+│   ├── product.md        ← qué es la app y para quién
+│   ├── tech-stack.md     ← tecnologías y versiones
+│   ├── architecture.md   ← cómo se conectan las piezas, URLs y variables
+│   └── specs/            ← una carpeta numerada por cambio: spec.md, plan.md, tasks.md
+│       ├── 000-setup/
+│       ├── 001-productos/
+│       ├── 002-pedidos/
+│       ├── 003-notificaciones-correo/
+│       ├── 004-agente-ia/
+│       ├── 005-despliegue-cli/
+│       └── 006-diseno-pastel-movil/
+├── backend/          ← API Spring Boot (productos, pedidos, resumen) + src/test
+├── worker-correos/   ← Cloudflare Worker que envía los correos + test/
+├── agente/           ← Agente de IA (CrewAI + Gemini + FastAPI) + tests/
+└── frontend/         ← Página web (public/) + test/
 ```
+
+## ✅ Pruebas unitarias
+
+| Parte | Comando | Pruebas |
+|---|---|---|
+| Backend | `cd backend` y `mvn test` (o en IntelliJ: clic derecho en `src/test/java` → *Run 'All Tests'*) | 9 clases: validaciones, productos, pedidos, resumen, correo, errores, datos iniciales |
+| Worker de correos | `cd worker-correos` y `npm test` | 8 pruebas: clave, validaciones, envío a Resend, error de Resend |
+| Agente | `cd agente` y `python -m unittest` | 9 pruebas de las 3 herramientas, con el backend simulado |
+| Frontend | `cd frontend` y `npm test` | 6 pruebas: escapar HTML, stock bajo, total del pedido, formato del chat |
 
 ---
 
@@ -226,7 +252,7 @@ python agente.py "¿Qué productos tienen poco stock?"
 
 ## 🎤 Guion para la presentación (5 minutos)
 
-1. **SDD**: mostrar `specs/01-especificacion.md` (historias y criterios), luego `02-plan-tecnico.md` (arquitectura) y `03-tareas.md`.
+1. **SDD**: mostrar `AGENTS.md`, luego `docs/` y una spec completa, por ejemplo `docs/specs/003-notificaciones-correo/` (spec → plan con su sección de Pruebas → tasks marcadas). Correr `npm test` en `worker-correos` para mostrar las pruebas pasando.
 2. **Frontend**: buscar, crear y editar un producto.
 3. **Correo**: hacer un pedido y mostrar el correo que llega al instante.
 4. **Agente IA**: preguntar "¿cómo van las ventas?" y explicar que el agente usó la herramienta `consultar_ventas`, que llama al backend.

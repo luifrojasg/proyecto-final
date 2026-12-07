@@ -27,15 +27,17 @@ public class NotificacionService {
     private static final Logger log = LoggerFactory.getLogger(NotificacionService.class);
 
     private final RestClient restClient = RestClient.create();
+    private final String workerUrl;
+    private final String token;
+    private final String correoAdmin;
 
-    @Value("${app.correo.url:}")
-    private String workerUrl;
-
-    @Value("${app.correo.token:}")
-    private String token;
-
-    @Value("${app.correo.admin:}")
-    private String correoAdmin;
+    public NotificacionService(@Value("${app.correo.url:}") String workerUrl,
+                               @Value("${app.correo.token:}") String token,
+                               @Value("${app.correo.admin:}") String correoAdmin) {
+        this.workerUrl = workerUrl == null ? "" : workerUrl.trim();
+        this.token = token == null ? "" : token.trim();
+        this.correoAdmin = correoAdmin == null ? "" : correoAdmin.trim();
+    }
 
     @Async
     public void notificarPedido(Pedido pedido) {
@@ -64,7 +66,8 @@ public class NotificacionService {
         }
     }
 
-    private String construirHtml(Pedido pedido) {
+    /** Arma el cuerpo HTML del correo. Visible en el paquete para las pruebas. */
+    String construirHtml(Pedido pedido) {
         int stockRestante = pedido.getProducto().getStock();
         StringBuilder html = new StringBuilder();
         html.append("<div style=\"font-family:Arial,sans-serif;max-width:520px\">")

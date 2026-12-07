@@ -4,7 +4,8 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline || true
 COPY src ./src
-RUN mvn -B -q package -DskipTests
+# Las pruebas se corren en local con `mvn test`; aquí no se compilan para que el build sea rápido
+RUN mvn -B -q package -Dmaven.test.skip=true
 
 # Etapa 2: imagen liviana solo con Java para ejecutar
 FROM eclipse-temurin:21-jre
