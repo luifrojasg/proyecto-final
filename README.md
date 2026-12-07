@@ -3,7 +3,7 @@
 Tienda en línea con inventario, pedidos, **notificaciones por correo** y un **asistente con IA**.
 Desarrollada con **SDD (Spec-Driven Development)** siguiendo la guía de clase: [`AGENTS.md`](AGENTS.md) y la carpeta [`docs/`](docs/).
 
-**Integrantes:** Luisa Fernanda Rojas González · _(nombre de la compañera)_
+**Integrantes:** Luisa Fernanda Rojas González · María Camila Bonilla
 
 **Página en producción:** https://tienda-frontend.luisacamila-tienda.workers.dev
 
