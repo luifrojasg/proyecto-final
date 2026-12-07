@@ -7,4 +7,4 @@
 - [x] T5: Tabla, formulario y buscador en el frontend
 - [x] T6: esStockBajo() en utilidades.js + prueba
 - [x] T7: Probar la API a mano en producción (/api/productos)
-- [ ] T8: Verificar los criterios de aceptación y que mvn test y npm test pasen
+- [x] T8: Verificar los criterios de aceptación y que mvn test y npm test pasen

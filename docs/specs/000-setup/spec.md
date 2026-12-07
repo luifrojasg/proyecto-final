@@ -16,7 +16,7 @@ Tener el backend, la base de datos y el frontend arrancando y comunicándose, an
 - [x] Si el backend no responde, la página muestra "Sin conexión con el backend" en vez de quedarse en blanco.
 - [x] El backend acepta peticiones que vienen del dominio del frontend.
 - [x] Los errores del backend llegan como JSON con un campo "message" legible.
-- [ ] Cada parte tiene al menos una prueba unitaria y todas pasan.
+- [x] Cada parte tiene al menos una prueba unitaria y todas pasan.
 
 ## Fuera de alcance
 - Productos, pedidos, correos y asistente (specs 001 a 004).

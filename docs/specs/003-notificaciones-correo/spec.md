@@ -16,7 +16,7 @@ Que la dueña de la tienda se entere al instante de cada pedido y de los product
 - [x] El Worker rechaza con 400 un destinatario inválido o un cuerpo que no sea JSON.
 - [x] Los datos que escribe el cliente no pueden inyectar HTML en el correo.
 - [x] Hay pruebas unitarias del Worker y todas pasan.
-- [ ] Hay pruebas unitarias del armado del correo en el backend y pasan (correr mvn test).
+- [x] Hay pruebas unitarias del armado del correo en el backend y pasan.
 
 ## Fuera de alcance
 - Correo de confirmación al cliente (requiere un dominio propio verificado en Resend).

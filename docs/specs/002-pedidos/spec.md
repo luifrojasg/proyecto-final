@@ -16,7 +16,7 @@ Que los clientes puedan pedir productos sin vender más de lo que hay, y que la 
 - [x] Si la cantidad es menor que 1, el correo no es válido o falta el nombre, el pedido se rechaza con el motivo.
 - [x] Después de pedir, el cliente ve "Pedido #N registrado" y el pedido aparece en "Últimos pedidos".
 - [x] El resumen muestra los 5 datos y se actualiza después de cada pedido.
-- [ ] Hay pruebas unitarias para crear un pedido, stock insuficiente, producto inexistente, validaciones y resumen, y todas pasan.
+- [x] Hay pruebas unitarias para crear un pedido, stock insuficiente, producto inexistente, validaciones y resumen, y todas pasan.
 
 ## Fuera de alcance
 - Carrito con varios productos, pagos, cancelar o editar pedidos.

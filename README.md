@@ -56,7 +56,7 @@ proyecto-final/
 
 | Parte | Comando | Pruebas |
 |---|---|---|
-| Backend | `cd backend` y `mvn test` (o en IntelliJ: clic derecho en `src/test/java` → *Run 'All Tests'*) | 9 clases: validaciones, productos, pedidos, resumen, correo, errores, datos iniciales |
+| Backend | `cd backend` y `mvn test` (o en IntelliJ: clic derecho en `src/test/java` → *Run 'All Tests'*) | 28 pruebas en 9 clases: validaciones, productos, pedidos, resumen, correo, errores, datos iniciales |
 | Worker de correos | `cd worker-correos` y `npm test` | 8 pruebas: clave, validaciones, envío a Resend, error de Resend |
 | Agente | `cd agente` y `python -m unittest` | 9 pruebas de las 3 herramientas, con el backend simulado |
 | Frontend | `cd frontend` y `npm test` | 6 pruebas: escapar HTML, stock bajo, total del pedido, formato del chat |

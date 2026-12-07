@@ -19,7 +19,7 @@ Que la dueña de la tienda pueda mantener el inventario al día y encontrar prod
 - [x] Al intentar eliminar un producto con pedidos, no se borra y se explica el motivo.
 - [x] Al escribir parte del nombre en el buscador (sin importar mayúsculas), solo se ven los productos que coinciden.
 - [x] Los productos con menos de 5 unidades se marcan como "bajo".
-- [ ] Hay pruebas unitarias para validar, listar, buscar, crear, eliminar y el caso de producto con pedidos, y todas pasan.
+- [x] Hay pruebas unitarias para validar, listar, buscar, crear, eliminar y el caso de producto con pedidos, y todas pasan.
 
 ## Fuera de alcance
 - Categorías, fotos de productos, importar productos desde Excel.

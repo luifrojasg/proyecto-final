@@ -7,4 +7,4 @@
 - [x] T5: Alerta de stock bajo y escape de HTML en el correo + NotificacionServiceTest
 - [x] T6: Desplegar el Worker y configurar secretos (ver spec 005)
 - [x] T7: Prueba real: llegó el correo "Nuevo pedido #1 - Silla ergonómica" con alerta de stock bajo
-- [ ] T8: Verificar los criterios de aceptación y que npm test y mvn test pasen
+- [x] T8: Verificar los criterios de aceptación y que npm test y mvn test pasen

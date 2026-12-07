@@ -8,4 +8,4 @@
 - [x] T6: ManejadorErrores + ManejadorErroresTest
 - [x] T7: Frontend base: index.html, styles.css, config.js, app.js con indicador de conexión
 - [x] T8: utilidades.js con escapar() + test/utilidades.test.js
-- [ ] T9: Verificar los criterios de aceptación y que mvn test y npm test pasen
+- [x] T9: Verificar los criterios de aceptación y que mvn test y npm test pasen
