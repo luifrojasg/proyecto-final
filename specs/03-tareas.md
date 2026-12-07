@@ -39,8 +39,16 @@
 - [x] T27 Configuración `wrangler.toml` para publicar con CLI — RNF-01
 
 ## Despliegue y pruebas (hacerlo ustedes)
-- [ ] T28 Desplegar MySQL + backend en Railway con CLI
-- [ ] T29 Desplegar Worker de correos con Wrangler y conectar el backend
-- [ ] T30 Desplegar agente en Railway con CLI
-- [ ] T31 Desplegar frontend con Wrangler
+- [x] T28 Desplegar MySQL + backend en Railway con CLI
+- [x] T29 Desplegar Worker de correos con Wrangler y conectar el backend
+- [x] T30 Desplegar agente en Railway con CLI
+- [x] T31 Desplegar frontend con Wrangler
 - [ ] T32 Probar cada criterio de aceptación en producción (ver checklist del README)
+
+## URLs de producción
+| Servicio | URL |
+|---|---|
+| Página (frontend) | https://tienda-frontend.luisacamila-tienda.workers.dev |
+| Backend | https://backend-production-63e2fcf9.up.railway.app |
+| Agente IA | https://agente-production-a0cc50a6.up.railway.app |
+| Worker de correos | https://tienda-correos.luisacamila-tienda.workers.dev |
