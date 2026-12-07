@@ -134,7 +134,7 @@ tbody tr:hover { background: var(--lavanda-suave); }
 td small { display: block; color: var(--suave); }
 td.acciones-fila { text-align: right; white-space: nowrap; }
 .vacio { color: var(--suave); text-align: center; padding: 18px; }
-.insignia { padding: 3px 10px; border-radius: 999px; font-size: .8rem; background: var(--celeste-suave); color: var(--celeste-fuerte); border: 1px solid var(--celeste); }
+.insignia { display: inline-block; white-space: nowrap; padding: 3px 10px; border-radius: 999px; font-size: .8rem; background: var(--celeste-suave); color: var(--celeste-fuerte); border: 1px solid var(--celeste); }
 .insignia.bajo { background: var(--rosado-suave); color: #9d174d; border-color: var(--rosado); }
 
 .formulario { display: flex; flex-direction: column; gap: 12px; }
@@ -244,4 +244,25 @@ td.acciones-fila { text-align: right; white-space: nowrap; }
   .panel-titulo { flex-direction: column; align-items: stretch; }
   #buscar { max-width: none; }
   .mensaje { max-width: 92%; }
+}
+
+/* Celular: cada producto se muestra como una tarjeta en vez de una fila de tabla */
+@media (max-width: 600px) {
+  table thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--borde);
+  }
+  tbody tr:hover { background: none; }
+  tbody td { border: none; padding: 0; }
+  tbody td:first-child { grid-column: 1 / -1; }
+  tbody td:nth-child(2) { font-weight: 700; color: #6d28d9; align-self: center; }
+  tbody td:nth-child(3) { text-align: right; align-self: center; width: auto; }
+  tbody td.vacio { grid-column: 1 / -1; }
+  td.acciones-fila { grid-column: 1 / -1; display: flex; gap: 8px; text-align: left; }
+  td.acciones-fila .boton-mini { flex: 1; width: auto; margin: 0; padding: 8px 12px; }
 }
