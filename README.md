@@ -14,7 +14,7 @@ Desarrollada con **SDD (Spec-Driven Development)** siguiendo la guía de clase: 
 | Todo desplegado usando CLI | Railway CLI (backend, MySQL, agente) y Wrangler CLI (Worker y frontend) |
 | Serverless de Cloudflare que envía correos de notificación | `worker-correos/`: Worker + Resend; avisa cada pedido nuevo |
 | Agente de IA con mínimo 2 herramientas que lee datos del backend | `agente/`: CrewAI + Gemini con 3 herramientas HTTP |
-| Desarrollado con SDD | `AGENTS.md` + `docs/` (producto, stack, arquitectura) + `docs/specs/000` a `006`, cada una con spec, plan y tasks |
+| Desarrollado con SDD | `AGENTS.md` + `docs/` (producto, stack, arquitectura) + `docs/specs/000` a `007`, cada una con spec, plan y tasks |
 | Pruebas unitarias (regla de la guía SDD) | JUnit + Mockito (backend), node:test (Worker y frontend), unittest (agente) |
 
 ## Arquitectura
@@ -45,7 +45,8 @@ proyecto-final/
 │       ├── 003-notificaciones-correo/
 │       ├── 004-agente-ia/
 │       ├── 005-despliegue-cli/
-│       └── 006-diseno-pastel-movil/
+│       ├── 006-diseno-pastel-movil/
+│       └── 007-rendimiento-agente/
 ├── backend/          ← API Spring Boot (productos, pedidos, resumen) + src/test
 ├── worker-correos/   ← Cloudflare Worker que envía los correos + test/
 ├── agente/           ← Agente de IA (CrewAI + Gemini + FastAPI) + tests/
@@ -159,7 +160,7 @@ Railway reinicia el backend solo para tomar las variables.
 
 ```powershell
 railway add --service agente
-railway variable set 'BACKEND_URL=https://${{backend.RAILWAY_PUBLIC_DOMAIN}}' 'GEMINI_API_KEY=pega-tu-clave-de-gemini' 'GEMINI_MODEL=gemini-3.5-flash' 'PORT=8000' --service agente --skip-deploys
+railway variable set 'BACKEND_URL=https://${{backend.RAILWAY_PUBLIC_DOMAIN}}' 'GEMINI_API_KEY=pega-tu-clave-de-gemini' 'GEMINI_MODEL=gemini-3.5-flash-lite' 'PORT=8000' --service agente --skip-deploys
 railway up agente --path-as-root --service agente
 ```
 

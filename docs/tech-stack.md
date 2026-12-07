@@ -12,7 +12,7 @@
 - Pruebas: node:test (incluido en Node)
 
 ## Agente de IA
-- Python 3.12 + CrewAI ≥ 1.12 con el conector nativo de Gemini (modelo gemini-3.5-flash)
+- Python 3.12 + CrewAI ≥ 1.12 con el conector nativo de Gemini (modelo gemini-3.5-flash-lite)
 - API web: FastAPI + Uvicorn
 - Llamadas al backend: requests
 - Pruebas: unittest (incluido en Python) con unittest.mock
